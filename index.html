@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anshugram</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #405de6;
+            --primary-dark: #3a52cc;
+            --secondary: #fd1d1d;
+            --accent: #833ab4;
+            --background: #000;
+            --surface: #121212;
+            --surface-light: #1e1e1e;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --border: #2a2a2a;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --card-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .light-mode {
+            --background: #f5f5f7;
+            --surface: #ffffff;
+            --surface-light: #f0f0f0;
+            --text-primary: #000000;
+            --text-secondary: #666666;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            transition: var(--transition);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            background-color: var(--background);
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 22px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+            position: sticky;
+            bottom: 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 60px;
+        }
+
+        .section {
+            display: none;
+            padding: 16px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stories Section */
+        .stories-container {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .stories-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .story-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+            margin-bottom: 8px;
+        }
+
+        .story-name {
+            font-size: 12px;
+            max-width: 70px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Post Styles */
+        .post {
+            background-color: var(--surface);
+            border-radius: var(--card-radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+        }
+
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+        }
+
+        .post-user {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .post-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-left: 8px;
+        }
+
+        .post-content {
+            padding: 0 16px 12px;
+        }
+
+        .post-text {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .post-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        .action-btn.liked {
+            color: var(--danger);
+        }
+
+        .post-stats {
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .likes-count {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .comments-count {
+            color: var(--text-secondary);
+        }
+
+        .post-comment {
+            display: flex;
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .comment-input {
+            flex: 1;
+            background-color: var(--surface-light);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        /* Explore Section */
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .explore-item {
+            aspect-ratio: 1;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .explore-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .explore-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .explore-item:hover .explore-overlay {
+            opacity: 1;
+        }
+
+        .explore-stats {
+            display: flex;
+            gap: 16px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .explore-stats i {
+            margin-right: 4px;
+        }
+
+        /* Messages Section */
+        .messages-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            margin-bottom: 16px;
+        }
+
+        .messages-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .new-message-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .chats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-radius: var(--card-radius);
+            background-color: var(--surface);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-item:hover {
+            background-color: var(--surface-light);
+        }
+
+        .chat-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 16px;
+        }
+
+        .chat-info {
+            flex: 1;
+        }
+
+        .chat-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .chat-preview {
+            color: var(--text-secondary);
+            font-size: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .chat-time {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        /* Chat Window */
+        .chat-window {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--background);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 20px;
+            margin-right: 16px;
+            cursor: pointer;
+        }
+
+        .chat-user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+        }
+
+        .chat-user-name {
+            font-weight: 600;
+        }
+
+        .chat-user-status {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 16px;
+            max-width: 80%;
+        }
+
+        .message.incoming {
+            align-self: flex-start;
+        }
+
+        .message.outgoing {
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .message-bubble {
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .message.incoming .message-bubble {
+            background-color: var(--surface-light);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.outgoing .message-bubble {
+            background-color: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-align: right;
+            margin-top: 4px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input {
+            flex: 1;
+            background-color: var(--surface-light);
+            border: none;
+            border-radius: 24px;
+            padding: 12px 16px;
+            color: var(--text-primary);
+            outline: none;
+            margin: 0 12px;
+        }
+
+        .emoji-btn, .send-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Notifications Section */
+        .notifications-header {
+            padding: 16px 0;
+            margin-bottom: 16px;
+        }
+
+        .notifications-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .notification {
+            display: flex;
+            padding: 16px;
+            border-radius: var(--card-radius);
+            background-color: var(--surface);
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .notification:hover {
+            background-color: var(--surface-light);
+        }
+
+        .notification-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 16px;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-text {
+            margin-bottom: 4px;
+        }
+
+        .notification-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .notification-post {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-top: 8px;
+        }
+
+        /* Profile Section */
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px;
+            background-color: var(--surface);
+            border-radius: var(--card-radius);
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .profile-bio {
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .profile-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .edit-profile {
+            background-color: var(--surface-light);
+            color: var(--text-primary);
+        }
+
+        .follow-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .profile-posts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .profile-post {
+            aspect-ratio: 1;
+            position: relative;
+        }
+
+        .profile-post-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Settings Section */
+        .settings-header {
+            padding: 16px 0;
+            margin-bottom: 16px;
+        }
+
+        .settings-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .settings-options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background-color: var(--surface);
+            border-radius: var(--card-radius);
+        }
+
+        .setting-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .setting-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--surface-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            color: var(--primary);
+        }
+
+        .setting-text {
+            font-weight: 500;
+        }
+
+        .setting-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--text-secondary);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Story Modal */
+        .story-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 300;
+            display: none;
+            flex-direction: column;
+        }
+
+        .story-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .story-user {
+            display: flex;
+            align-items: center;
+        }
+
+        .story-user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+            border: 2px solid var(--primary);
+        }
+
+        .story-user-name {
+            color: white;
+            font-weight: 600;
+        }
+
+        .close-story {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .story-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .story-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 8px;
+        }
+
+        .story-text {
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        /* Utilities */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+
+        .mt-16 {
+            margin-top: 16px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            #app {
+                max-width: 100%;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">Anshugram</div>
+            <div class="header-icons">
+                <button class="icon-btn" id="heartIcon">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn" id="messageIcon">
+                    <i class="fas fa-paper-plane"></i>
+                    <span class="badge">5</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Feed Section -->
+            <div id="homeSection" class="section active">
+                <!-- Stories -->
+                <div class="stories-container" id="storiesContainer">
+                    <!-- Stories will be populated by JavaScript -->
+                </div>
+
+                <!-- Posts -->
+                <div id="postsContainer">
+                    <!-- Posts will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Explore Section -->
+            <div id="exploreSection" class="section">
+                <div class="explore-grid" id="exploreGrid">
+                    <!-- Explore items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Messages Section -->
+            <div id="messagesSection" class="section">
+                <div class="messages-header">
+                    <div class="messages-title">Messages</div>
+                    <button class="new-message-btn"><i class="fas fa-edit"></i></button>
+                </div>
+                <div class="chats-list" id="chatsList">
+                    <!-- Chats will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Notifications Section -->
+            <div id="notificationsSection" class="section">
+                <div class="notifications-header">
+                    <div class="notifications-title">Notifications</div>
+                </div>
+                <div id="notificationsList">
+                    <!-- Notifications will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profileSection" class="section">
+                <div class="profile-header">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" class="profile-avatar">
+                    <div class="profile-name">Anshu Kumar</div>
+                    <div class="profile-bio">Digital Creator | Photography Enthusiast</div>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <div class="stat-value">245</div>
+                            <div class="stat-label">Posts</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1.2K</div>
+                            <div class="stat-label">Followers</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">356</div>
+                            <div class="stat-label">Following</div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="profile-btn edit-profile">Edit Profile</button>
+                        <button class="profile-btn follow-btn">Follow</button>
+                    </div>
+                </div>
+                <div class="profile-posts" id="profilePosts">
+                    <!-- Profile posts will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settingsSection" class="section">
+                <div class="settings-header">
+                    <div class="settings-title">Settings</div>
+                </div>
+                <div class="settings-options">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div>
+                                <div class="setting-text">Dark Mode</div>
+                                <div class="setting-desc">Toggle dark/light theme</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="themeToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div>
+                                <div class="setting-text">Notifications</div>
+                                <div class="setting-desc">Manage notification settings</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div>
+                                <div class="setting-text">Privacy</div>
+                                <div class="setting-desc">Account privacy settings</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div>
+                                <div class="setting-text">Help & Support</div>
+                                <div class="setting-desc">Get help with Anshugram</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </div>
+                            <div>
+                                <div class="setting-text">Logout</div>
+                                <div class="setting-desc">Sign out of your account</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav-bar">
+            <div class="nav-item active" data-section="homeSection">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" data-section="exploreSection">
+                <i class="fas fa-search"></i>
+                <span>Explore</span>
+            </div>
+            <div class="nav-item" data-section="messagesSection">
+                <i class="fas fa-paper-plane"></i>
+                <span>Messages</span>
+            </div>
+            <div class="nav-item" data-section="notificationsSection">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+            </div>
+            <div class="nav-item" data-section="profileSection">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </div>
+
+        <!-- Chat Window -->
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <button class="back-btn" id="backToChats"><i class="fas fa-arrow-left"></i></button>
+                <div class="chat-user-info">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="chat-user-avatar">
+                    <div>
+                        <div class="chat-user-name">Priya Sharma</div>
+                        <div class="chat-user-status">Online</div>
+                    </div>
+                </div>
+                <button class="icon-btn"><i class="fas fa-phone"></i></button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be populated by JavaScript -->
+            </div>
+            <div class="chat-input-container">
+                <button class="emoji-btn"><i class="far fa-face-smile"></i></button>
+                <input type="text" class="chat-input" id="chatInput" placeholder="Message...">
+                <button class="send-btn" id="sendMessageBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <!-- Story Modal -->
+        <div class="story-modal" id="storyModal">
+            <div class="story-header">
+                <div class="story-user">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="story-user-avatar">
+                    <div class="story-user-name">Priya Sharma</div>
+                </div>
+                <button class="close-story" id="closeStory"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="story-content">
+                <img src="https://picsum.photos/400/700?random=1" alt="Story" class="story-img" id="storyImage">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        const stories = [
+            { id: 1, name: "Your Story", avatar: "https://randomuser.me/api/portraits/men/32.jpg", isOwn: true },
+            { id: 2, name: "Priya", avatar: "https://randomuser.me/api/portraits/women/68.jpg" },
+            { id: 3, name: "Rajesh", avatar: "https://randomuser.me/api/portraits/men/22.jpg" },
+            { id: 4, name: "Neha", avatar: "https://randomuser.me/api/portraits/women/44.jpg" },
+            { id: 5, name: "Vikram", avatar: "https://randomuser.me/api/portraits/men/32.jpg" },
+            { id: 6, name: "Sunita", avatar: "https://randomuser.me/api/portraits/women/67.jpg" }
+        ];
+
+        const posts = [
+            {
+                id: 1,
+                user: "Priya Sharma",
+                avatar: "https://randomuser.me/api/portraits/women/68.jpg",
+                time: "2 hours ago",
+                text: "Just visited the most amazing place! The views were breathtaking. #travel #nature",
+                image: "https://picsum.photos/600/400?random=1",
+                likes: 124,
+                comments: 18,
+                shares: 5,
+                liked: false
+            },
+            {
+                id: 2,
+                user: "Rajesh Patel",
+                avatar: "https://randomuser.me/api/portraits/men/22.jpg",
+                time: "5 hours ago",
+                text: "Working on a new project that I'm really excited about. Can't wait to share more details!",
+                image: "https://picsum.photos/600/400?random=2",
+                likes: 89,
+                comments: 12,
+                shares: 3,
+                liked: true
+            },
+            {
+                id: 3,
+                user: "Neha Gupta",
+                avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+                time: "1 day ago",
+                text: "My new artwork is finally complete! What do you think?",
+                image: "https://picsum.photos/600/400?random=3",
+                likes: 210,
+                comments: 32,
+                shares: 15,
+                liked: false
+            }
+        ];
+
+        const exploreItems = [
+            { id: 1, image: "https://picsum.photos/300/300?random=4", likes: 45, comments: 12 },
+            { id: 2, image: "https://picsum.photos/300/300?random=5", likes: 78, comments: 24 },
+            { id: 3, image: "https://picsum.photos/300/300?random=6", likes: 123, comments: 42 },
+            { id: 4, image: "https://picsum.photos/300/300?random=7", likes: 56, comments: 18 },
+            { id: 5, image: "https://picsum.photos/300/300?random=8", likes: 92, comments: 31 },
+            { id: 6, image: "https://picsum.photos/300/300?random=9", likes: 67, comments: 22 }
+        ];
+
+        const chats = [
+            { id: 1, name: "Priya Sharma", avatar: "https://randomuser.me/api/portraits/women/68.jpg", lastMessage: "See you tomorrow!", time: "10:30 AM", unread: 2 },
+            { id: 2, name: "Rajesh Patel", avatar: "https://randomuser.me/api/portraits/men/22.jpg", lastMessage: "The project is ready", time: "9:15 AM", unread: 0 },
+            { id: 3, name: "Neha Gupta", avatar: "https://randomuser.me/api/portraits/women/44.jpg", lastMessage: "Thanks for your help!", time: "Yesterday", unread: 0 },
+            { id: 4, name: "Vikram Singh", avatar: "https://randomuser.me/api/portraits/men/32.jpg", lastMessage: "Meeting at 3 PM", time: "Yesterday", unread: 1 }
+        ];
+
+        const messages = [
+            { id: 1, text: "Hey there! How are you doing?", time: "10:15 AM", sender: "incoming" },
+            { id: 2, text: "I'm doing great! Just finished the project.", time: "10:17 AM", sender: "outgoing" },
+            { id: 3, text: "That's awesome! Can you share the files?", time: "10:18 AM", sender: "incoming" },
+            { id: 4, text: "Sure, I'll send them right away.", time: "10:20 AM", sender: "outgoing" }
+        ];
+
+        const notifications = [
+            { id: 1, user: "Priya Sharma", avatar: "https://randomuser.me/api/portraits/women/68.jpg", action: "liked your post", time: "2 hours ago", post: "https://picsum.photos/600/400?random=1" },
+            { id: 2, user: "Rajesh Patel", avatar: "https://randomuser.me/api/portraits/men/22.jpg", action: "commented on your post", time: "5 hours ago", post: "https://picsum.photos/600/400?random=2" },
+            { id: 3, user: "Neha Gupta", avatar: "https://randomuser.me/api/portraits/women/44.jpg", action: "started following you", time: "1 day ago" },
+            { id: 4, user: "Vikram Singh", avatar: "https://randomuser.me/api/portraits/men/32.jpg", action: "mentioned you in a comment", time: "2 days ago", post: "https://picsum.photos/600/400?random=3" }
+        ];
+
+        const profilePosts = [
+            { id: 1, image: "https://picsum.photos/300/300?random=10" },
+            { id: 2, image: "https://picsum.photos/300/300?random=11" },
+            { id: 3, image: "https://picsum.photos/300/300?random=12" },
+            { id: 4, image: "https://picsum.photos/300/300?random=13" },
+            { id: 5, image: "https://picsum.photos/300/300?random=14" },
+            { id: 6, image: "https://picsum.photos/300/300?random=15" }
+        ];
+
+        // DOM Elements
+        const sections = document.querySelectorAll('.section');
+        const navItems = document.querySelectorAll('.nav-item');
+        const heartIcon = document.getElementById('heartIcon');
+        const messageIcon = document.getElementById('messageIcon');
+        const themeToggle = document.getElementById('themeToggle');
+        const storiesContainer = document.getElementById('storiesContainer');
+        const postsContainer = document.getElementById('postsContainer');
+        const exploreGrid = document.getElementById('exploreGrid');
+        const chatsList = document.getElementById('chatsList');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendMessageBtn = document.getElementById('sendMessageBtn');
+        const backToChats = document.getElementById('backToChats');
+        const notificationsList = document.getElementById('notificationsList');
+        const profilePostsContainer = document.getElementById('profilePosts');
+        const storyModal = document.getElementById('storyModal');
+        const storyImage = document.getElementById('storyImage');
+        const closeStory = document.getElementById('closeStory');
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            renderStories();
+            renderPosts();
+            renderExploreItems();
+            renderChats();
+            renderMessages();
+            renderNotifications();
+            renderProfilePosts();
+            
+            // Event listeners
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                    updateActiveNav(this);
+                });
+            });
+            
+            heartIcon.addEventListener('click', function() {
+                showSection('notificationsSection');
+                updateActiveNav(document.querySelector('.nav-item[data-section="notificationsSection"]'));
+            });
+            
+            messageIcon.addEventListener('click', function() {
+                showSection('messagesSection');
+                updateActiveNav(document.querySelector('.nav-item[data-section="messagesSection"]'));
+            });
+            
+            themeToggle.addEventListener('change', toggleTheme);
+            
+            sendMessageBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            backToChats.addEventListener('click', function() {
+                chatWindow.style.display = 'none';
+            });
+            
+            closeStory.addEventListener('click', function() {
+                storyModal.style.display = 'none';
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === chatWindow) {
+                    chatWindow.style.display = 'none';
+                }
+                if (e.target === storyModal) {
+                    storyModal.style.display = 'none';
+                }
+            });
+        });
+
+        // Navigation functions
+        function showSection(sectionId) {
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function updateActiveNav(activeItem) {
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            activeItem.classList.add('active');
+        }
+
+        // Theme functions
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+        }
+
+        // Render stories
+        function renderStories() {
+            storiesContainer.innerHTML = '';
+            stories.forEach(story => {
+                const storyElement = document.createElement('div');
+                storyElement.className = 'story';
+                storyElement.innerHTML = `
+                    <img src="${story.avatar}" alt="${story.name}" class="story-avatar">
+                    <div class="story-name">${story.name}</div>
+                `;
+                
+                storyElement.addEventListener('click', function() {
+                    if (!story.isOwn) {
+                        storyImage.src = `https://picsum.photos/400/700?random=${story.id}`;
+                        document.querySelector('.story-user-name').textContent = story.name;
+                        document.querySelector('.story-user-avatar').src = story.avatar;
+                        storyModal.style.display = 'flex';
+                    }
+                });
+                
+                storiesContainer.appendChild(storyElement);
+            });
+        }
+
+        // Render posts
+        function renderPosts() {
+            postsContainer.innerHTML = '';
+            posts.forEach(post => {
+                const postElement = document.createElement('div');
+                postElement.className = 'post';
+                postElement.innerHTML = `
+                    <div class="post-header">
+                        <img src="${post.avatar}" alt="${post.user}" class="post-avatar">
+                        <div class="post-user">${post.user}</div>
+                        <div class="post-time">${post.time}</div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-text">${post.text}</div>
+                        <img src="${post.image}" alt="Post image" class="post-image">
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn like-btn ${post.liked ? 'liked' : ''}" data-id="${post.id}">
+                            <i class="fas fa-heart"></i> Like
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-comment"></i> Comment
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                    <div class="post-stats">
+                        <div class="likes-count">${post.likes} likes</div>
+                        <div class="comments-count">${post.comments} comments • ${post.shares} shares</div>
+                    </div>
+                    <div class="post-comment">
+                        <input type="text" class="comment-input" placeholder="Add a comment...">
+                    </div>
+                `;
+                
+                postsContainer.appendChild(postElement);
+            });
+            
+            // Add event listeners to like buttons
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const postId = parseInt(this.getAttribute('data-id'));
+                    const post = posts.find(p => p.id === postId);
+                    if (post) {
+                        post.liked = !post.liked;
+                        post.likes += post.liked ? 1 : -1;
+                        renderPosts();
+                    }
+                });
+            });
+        }
+
+        // Render explore items
+        function renderExploreItems() {
+            exploreGrid.innerHTML = '';
+            exploreItems.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'explore-item';
+                itemElement.innerHTML = `
+                    <img src="${item.image}" alt="Explore" class="explore-img">
+                    <div class="explore-overlay">
+                        <div class="explore-stats">
+                            <div><i class="fas fa-heart"></i> ${item.likes}</div>
+                            <div><i class="fas fa-comment"></i> ${item.comments}</div>
+                        </div>
+                    </div>
+                `;
+                exploreGrid.appendChild(itemElement);
+            });
+        }
+
+        // Render chats
+        function renderChats() {
+            chatsList.innerHTML = '';
+            chats.forEach(chat => {
+                const chatElement = document.createElement('div');
+                chatElement.className = 'chat-item';
+                chatElement.innerHTML = `
+                    <img src="${chat.avatar}" alt="${chat.name}" class="chat-avatar">
+                    <div class="chat-info">
+                        <div class="chat-name">${chat.name}</div>
+                        <div class="chat-preview">${chat.lastMessage}</div>
+                    </div>
+                    <div class="chat-time">${chat.time}</div>
+                `;
+                
+                chatElement.addEventListener('click', function() {
+                    // Update chat header
+                    document.querySelector('.chat-user-name').textContent = chat.name;
+                    document.querySelector('.chat-user-avatar').src = chat.avatar;
+                    
+                    // Show chat window
+                    chatWindow.style.display = 'flex';
+                });
+                
+                chatsList.appendChild(chatElement);
+            });
+        }
+
+        // Render messages
+        function renderMessages() {
+            chatMessages.innerHTML = '';
+            messages.forEach(message => {
+                const messageElement = document.createElement('div');
+                messageElement.className = `message ${message.sender}`;
+                messageElement.innerHTML = `
+                    <div class="message-bubble">
+                        ${message.text}
+                        <div class="message-time">${message.time}</div>
+                    </div>
+                `;
+                chatMessages.appendChild(messageElement);
+            });
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Send message
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (text) {
+                const now = new Date();
+                const time = now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+                
+                const message = {
+                    id: messages.length + 1,
+                    text: text,
+                    time: time,
+                    sender: 'outgoing'
+                };
+                
+                messages.push(message);
+                renderMessages();
+                chatInput.value = '';
+                
+                // Simulate reply after a delay
+                if (text.toLowerCase().includes('hello') || text.toLowerCase().includes('hi')) {
+                    setTimeout(() => {
+                        const reply = {
+                            id: messages.length + 1,
+                            text: "Hello there! How can I help you today?",
+                            time: new Date().getHours() + ':' + (new Date().getMinutes() < 10 ? '0' : '') + new Date().getMinutes(),
+                            sender: 'incoming'
+                        };
+                        messages.push(reply);
+                        renderMessages();
+                    }, 1000);
+                }
+            }
+        }
+
+        // Render notifications
+        function renderNotifications() {
+            notificationsList.innerHTML = '';
+            notifications.forEach(notification => {
+                const notificationElement = document.createElement('div');
+                notificationElement.className = 'notification';
+                notificationElement.innerHTML = `
+                    <img src="${notification.avatar}" alt="${notification.user}" class="notification-avatar">
+                    <div class="notification-content">
+                        <div class="notification-text">
+                            <strong>${notification.user}</strong> ${notification.action}
+                        </div>
+                        <div class="notification-time">${notification.time}</div>
+                        ${notification.post ? `<img src="${notification.post}" alt="Post" class="notification-post">` : ''}
+                    </div>
+                `;
+                notificationsList.appendChild(notificationElement);
+            });
+        }
+
+        // Render profile posts
+        function renderProfilePosts() {
+            profilePostsContainer.innerHTML = '';
+            profilePosts.forEach(post => {
+                const postElement = document.createElement('div');
+                postElement.className = 'profile-post';
+                postElement.innerHTML = `
+                    <img src="${post.image}" alt="Post" class="profile-post-img">
+                `;
+                profilePostsContainer.appendChild(postElement);
+            });
+        }
+    </script>
+</body>
+</html>
